@@ -1,8 +1,6 @@
 from collections import Counter
 
 class D1:
-    # def __init__(self):
-    #     self.ids = []
 
     def parse_input(self, fname: str) -> list:
         try:
@@ -14,15 +12,17 @@ class D1:
         
         except FileNotFoundError:
             print(f"File {fname} not found.")
+            raise
         except ValueError:
             print(f"Error processing the file {fname}.")
+            raise
         
         return ids
     
-    def top_frequent(self, input: list, n: int, top: bool) -> list:
+    def top_frequent(self, ids: list[int], n: int, top: bool) -> list:
         top_ids = []
 
-        count_ids = Counter(input)
+        count_ids = Counter(ids)
         sorted_count = None
         
         if top: # get in descending order: highest to lowest
@@ -35,50 +35,33 @@ class D1:
 
         return top_ids
     
-    def product_frequent(self, input: list) -> int:
+    def product_frequent(self, ids: list) -> int:
         product = 1
 
-        for value in input:
+        for value in ids:
             product *= value
 
         return product
 
+    def solve(self, label: str, fname: str, n: int, top: bool) -> None:
+        all_ids = self.parse_input(fname)
+        top_ids = self.top_frequent(all_ids, n, top)
+        product = self.product_frequent(top_ids)
+        rank = "top" if top else "bottom"
+        print(f"{label} Answer: {product}\nFrom {rank} {n} IDs: {top_ids} based on {(fname[6:])}.\n")
+
 if __name__ == "__main__":
     n = 3
-
-    # Part 1
-    top_flag = True
-    
-    # Toy
     ftoy = 'input/toy.txt'
-    
-    t1 = D1()
-    all_ids = t1.parse_input(ftoy)
-    top_ids = t1.top_frequent(all_ids, n, top_flag)
-    product = t1.product_frequent(top_ids)
-    print(f"Toy Answer: {product}\nFrom top {n} IDs: {top_ids} based on {(ftoy[6:])}.\n")
-
-    # P1
     f1 = 'input/p1.txt'
-    p1 = D1()
-    all_ids = p1.parse_input(f1)
-    top_ids = p1.top_frequent(all_ids, n, top_flag)
-    product = p1.product_frequent(top_ids)
-    print(f"P1 Answer: {product}\nFrom top {n} IDs: {top_ids} based on {(f1[6:])}.\n")
+    d1 = D1()
 
-    # Part 2
-    top_flag = False
+    # Part 1 most frequent IDs
+    print("*** Part 1 ***")
+    d1.solve("Toy", ftoy, n, True)
+    d1.solve("P1", f1, n, True)
 
-    # Toy # Still using original toy file
-    t2 = D1()
-    all_ids = t2.parse_input(ftoy)
-    top_ids = t2.top_frequent(all_ids, n, top_flag)
-    product = t2.product_frequent(top_ids)
-    print(f"Toy Answer: {product}\nFrom bottom {n} IDs: {top_ids} based on {(ftoy[6:])}.\n")
-
-    # P2 Still using original f1 file
-    p2 = D1()
-    all_ids = p2.parse_input(f1)
-    top_ids = p2.top_frequent(all_ids, n, top_flag)
-    product = p2.product_frequent(top_ids)
-    print(f"P2 Answer: {product}\nFrom bottom {n} IDs: {top_ids} based on {(f1[6:])}.\n")
+    # Part 2 least frequent IDs, still using original files
+    print("*** Part 2 ***")
+    d1.solve("Toy", ftoy, n, False)
+    d1.solve("P2", f1, n, False)

@@ -70,3 +70,10 @@ Approximately 30 min - 1 hour
 
 ## Additional Thoughts
 If I couldn't use Counter, how would I implement counting the frequency of values with a dictionary?
+
+### Refactored
+* Added function solve to encapsulate the repeated methods: 1) read input file 2) get most/least frequent IDs 3) get product of IDs from step 2 4) print out results in readable format. Replaced 4 repeated blocks of code.
+* Removed init object
+* Ended each `except` with `raise` to stop program when there is an error
+* Replaced `input` with `ids` because it shadows a built-in
+* `list` type now specifies hint of using `list[int]`
