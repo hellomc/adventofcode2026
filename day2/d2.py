@@ -28,25 +28,7 @@ class D2:
         return stations[start_index:]
 
     def get_distance(self, program: list[str], path: list[str]) -> int:
-        # indexed_stations = list(enumerate(path))
-        # found = []
-        # start_pos = 0
-
-        # Travel to each station. Return index of last station.
-        # for c in program:
-        #     # Start from index of previous station + 1
-        #     for index, s in indexed_stations[start_pos:]:
-        #         # TODO: Check if this looks for next letter in stations. Cannot repeat current starting index.
-        #         if s == c and index != 0:
-        #             found.append((index, s))
-        #             start_pos = index + 1   # Moves starting pointer past the found item
-        #             break
-
-        # print(found)
-
-        # return found[-1][0]
-
-        curr_pos = 0 # always starts from 'r
+        curr_pos = 0 # always starts from 'r'
         total_dist = 0
         n = len(path)
 
@@ -57,55 +39,58 @@ class D2:
 
         return total_dist
 
+    def get_max_program(self, program: list[str], path: list[str]) -> list[str]:
+        new_program = []
+
+        stations = {}
+        for s in program:
+            if s in stations:
+                stations[s] += 1
+            else:
+                stations[s] = 1
+        print(stations)
+
+        return new_program
+
 if __name__ == "__main__":
 
     # Part 1
 
     d2 = D2()
-    road = "roygbv"
-    # ftoy = 'input/toy.txt'
+    road = list('roygbv')
     t1 = list('obbvb')
     t2 = list('roygbv')
     t3 = list('vbgyor')
     t4 = list('vvvvvv')
-    print(f"PROGRAMS\n{t1}\n{t2}\n{t3}\n{t4}\n\n")
 
     t1dist = d2.get_distance(t1, road)
     t2dist = d2.get_distance(t2, road)
     t3dist = d2.get_distance(t3, road)
     t4dist = d2.get_distance(t4, road)
 
+    print("Part 1")
     print("Total Distances Toy Examples")
-    print(t1dist)
-    print(t2dist)
-    print(t3dist)
-    print(t4dist)
+    print(f"{t1}: {t1dist}")
+    print(f"{t2}: {t2dist}")
+    print(f"{t3}: {t3dist}")
+    print(f"{t4}: {t4dist}")
     print("\n\n")
-
-    # path = d2.parse_input(ftoy)
-    # print(path)
-    # start = d2.get_start('r', path)
-    # print(start)
-    # adjust_path = d2.adjust_stations(start, path)
-    # print(adjust_path)
-
-    # t1dist = d2.get_distance(t1, adjust_path)
-    # t2dist = d2.get_distance(t2, adjust_path)
-    # t3dist = d2.get_distance(t3, adjust_path)
-    # t4dist = d2.get_distance(t4, adjust_path)
-
-    # print(t1dist)
-    # print(t2dist)
-    # print(t3dist)
-    # print(t4dist)
 
 
     f1 = 'input/p1.txt'
     p1_path = d2.parse_input(f1)
-    # p1_start = d2.get_start('r', p1_path)
-    # print(p1_start)
-    # p1_adj_path = d2.adjust_stations(p1_start, p1_path)
-    # print(p1_adj_path)
-
     p1dist = d2.get_distance(p1_path, road)
-    print(f"Total Distance Part 1\n{p1dist}\n")
+    print(f"Total Distance: {p1dist}\n\n")
+
+
+    # Part 2
+
+    print("Part 2")
+
+    t5 = list('rybryb')
+    t6 = list('vrvbvg')
+    t7 = list('groovyyoyo')
+    t8 = list('roygbvroygbvroygbv')
+
+    t5program = d2.get_max_program(t5, road)
+
