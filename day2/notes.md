@@ -30,6 +30,8 @@ Total Distance: 3362
 
 Objective: Maximize the total distance by rearranging the program
 
+Order of letters for max distance: r, v, b, g, y, o
+
 1) While program contains same letter of maximum distance
 2) Add same letter to new program
 3) If program does not contain same letter, choose new letter with next longest distance
