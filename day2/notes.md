@@ -19,13 +19,21 @@ Facts
 
 Pseudocode
 1) Parse input and store in list
-2) Find starting point index, in this case 'r', in list
-3) Update path of waystations to start from starting point index
-4) Based on program, travel to next color waystation
-5) Return total distance traveled from start to last waystation (index of last waystation)
+2) Based on program, travel to next color waystation
+3) Return total distance traveled from start to last waystation (index of last waystation)
 
 ### Answer
+
+Total Distance: 3362
 
 ## Part 2
 
+Objective: Maximize the total distance by rearranging the program
+
+1) While program contains same letter of maximum distance
+2) Add same letter to new program
+3) If program does not contain same letter, choose new letter with next longest distance
+
 ### Answer
+
+Total Distance: 5509

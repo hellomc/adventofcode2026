@@ -39,7 +39,7 @@ class D2:
 
         return total_dist
 
-    def get_max_program(self, program: list[str], path: list[str]) -> list[str]:
+    def get_max_program(self, program: list[str]) -> list[str]:
         new_program = []
 
         stations = {}
@@ -49,6 +49,14 @@ class D2:
             else:
                 stations[s] = 1
         print(stations)
+
+        for s in ['r', 'v', 'b', 'g', 'y', 'o']:
+            if s in stations.keys():
+                while stations[s] > 0:
+                    new_program.append(s)
+                    stations[s] -= 1
+
+        print(f"{new_program}\n")
 
         return new_program
 
@@ -92,5 +100,24 @@ if __name__ == "__main__":
     t7 = list('groovyyoyo')
     t8 = list('roygbvroygbvroygbv')
 
-    t5program = d2.get_max_program(t5, road)
+    t5program = d2.get_max_program(t5)
+    t6program = d2.get_max_program(t6)
+    t7program = d2.get_max_program(t7)
+    t8program = d2.get_max_program(t8)
 
+    t5dist = d2.get_distance(t5program, road)
+    t6dist = d2.get_distance(t6program, road)
+    t7dist = d2.get_distance(t7program, road)
+    t8dist = d2.get_distance(t8program, road)
+
+    print("Total Distances Toy Examples")
+    print(f"{t5program}: {t5dist}")
+    print(f"{t6program}: {t6dist}")
+    print(f"{t7program}: {t7dist}")
+    print(f"{t8program}: {t8dist}")
+    print("\n\n")
+
+    p2_path = d2.parse_input(f1)
+    p2_program = d2.get_max_program(p2_path)
+    p2_dist = d2.get_distance(p2_program, road)
+    print(f"Total Distance: {p2_dist}\n\n")
