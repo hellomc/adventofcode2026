@@ -47,11 +47,31 @@ class D3:
 
         return square_count
 
-    def get_total_sq(self, fname: str) -> None:
+    def get_rot_sq(self, tree_loc: list) -> int:
+        trees = {(r, c) for r, c in tree_loc}
+        square_count = 0
+
+        for r1, c1 in trees:
+            for r2, c2 in trees:
+                if (r1, c1) == (r2, c2):        # skip a tree paired with itself
+                    continue
+                dr, dc = r2 - r1, c2 - c1       # edge vector: p -> q
+                # if dr == 0 or dc == 0:          # same row/column: upright (or same tree)
+                #     continue
+                wr, wc = dc, -dr                # same edge rotated 90 degress
+                if (r2 + wr, c2 + wc) in trees and (r1 + wr, c1 + wc) in trees:
+                    square_count += 1
+
+        return square_count // 4
+
+    def get_total_sq(self, fname: str, rotate: bool) -> None:
         grid_txt = fname[6:-4]
         grid = d3.parse_input(fname)
         trees = d3.get_trees(grid)
-        count_squares = d3.get_square(trees)
+        if rotate:
+            count_squares = d3.get_rot_sq(trees)
+        else:
+            count_squares = d3.get_square(trees)
 
         print(f"Total Num of Squares in {grid_txt}: {count_squares}")
 
@@ -74,14 +94,24 @@ if __name__ == "__main__":
     p1 = 'input/p1.txt'
     
     print("Part 1")
-    d3.get_total_sq(toy_1a)
-    d3.get_total_sq(toy_1b)
-    d3.get_total_sq(toy_1c)
-    d3.get_total_sq(toy_2a)
-    d3.get_total_sq(toy_2b)
-    d3.get_total_sq(toy_2c)
-    d3.get_total_sq(toy_2d)
-    d3.get_total_sq(toy_5)
-    d3.get_total_sq(toy_30)
+    d3.get_total_sq(toy_1a, False)
+    d3.get_total_sq(toy_1b, False)
+    d3.get_total_sq(toy_1c, False)
+    d3.get_total_sq(toy_2a, False)
+    d3.get_total_sq(toy_2b, False)
+    d3.get_total_sq(toy_2c, False)
+    d3.get_total_sq(toy_2d, False)
+    d3.get_total_sq(toy_5, False)
+    d3.get_total_sq(toy_30, False)
 
-    d3.get_total_sq(p1)
+    d3.get_total_sq(p1, False)
+
+    # Part 2
+    
+    print("Part 2")
+
+    toy_196 = 'input/toy_196.txt'
+    
+    d3.get_total_sq(toy_196, True)
+
+    d3.get_total_sq(p1, True)

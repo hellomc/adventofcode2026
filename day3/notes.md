@@ -15,6 +15,14 @@ How do I find unique squares and not repeat?
 
 ### Answer
 
+390 squares
+
 ## Part 2
 
+Objective: Now squares can be rotated. Get total count of squares (trees (#) forming squares) given a grid.
+
+Account for offset of trees (#)
+
 ### Answer
+
+2408 squares
