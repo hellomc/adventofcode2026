@@ -29,8 +29,6 @@ class D5:
         # get actual values at index
         value_perms = [[my_buttons[i] for i in p] for p in index_perms]
 
-        print(value_perms)
-
         return value_perms
 
     def get_operation(self, current_value: int, single_button: str) -> int:
@@ -122,13 +120,24 @@ if __name__ == "__main__":
     print(buttons)
     my_combos = d5.get_buttons(buttons)
 
-    sum = 0
+    reached = set()  # each reachable number counts once, however many sequences make it
     for group in my_combos:
         start_value = 0
         for button in group:
             start_value = d5.get_operation(start_value, button)
-        print(f"{start_value}: {group}")
-        sum += start_value
-        print(f"Current Sum: {sum}")
+        reached.add(start_value)
 
-    print(f"Part 1 Toy Answer: {sum}")
+    print(f"Part 1 Toy Answer: {sum(reached)}")
+
+
+    p1file = 'input/p1.txt'
+    p1_buttons = d5.parse_input(p1file)
+    p1_combos = d5.get_buttons(p1_buttons)
+    distinct_vals = set()
+    for group in p1_combos:
+        start_value = 0
+        for button in group:
+            start_value = d5.get_operation(start_value, button)
+        distinct_vals.add(start_value)
+
+    print(f"Part 1 Answer: {sum(distinct_vals)}")

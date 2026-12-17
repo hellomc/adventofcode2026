@@ -2,7 +2,7 @@
 
 ## Part 1
 
-Objective: Get the sum of every number that can be reached with at most 3 button presses
+Objective: Get the sum of every DISTINCT number that can be reached with at most 3 button presses
 
 Toy Example \
 Input Buttons \
@@ -45,7 +45,11 @@ Each operation does something different
 | [oct] | replace decimal value with octal value |
 | [bksp] | remove rightmost digit, if removing last digit, replace with 0 |
 
-### Answer
+Key part here is only sum the DISTINCT numbers that are produced.
+
+Used Claude for assistance.
+
+### Answer 23691
 
 ## Part 2
 
