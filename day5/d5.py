@@ -141,3 +141,20 @@ if __name__ == "__main__":
         distinct_vals.add(start_value)
 
     print(f"Part 1 Answer: {sum(distinct_vals)}")
+
+def reachable(d5, buttons, limit=9999):
+    # BFS over values; a press that would exceed 4 digits does nothing
+    seen, todo = {0}, [0]
+    while todo:
+        v = todo.pop()
+        for b in buttons:
+            n = d5.get_operation(v, b)
+            if n <= limit and n not in seen:
+                seen.add(n)
+                todo.append(n)
+    return seen
+
+toy = reachable(d5, d5.parse_input(tfile))
+assert sum(toy) == 35332647, sum(toy)
+print(f"Part 2 Toy Answer: {sum(toy)}")
+print(f"Part 2 Answer: {sum(reachable(d5, p1_buttons))}")
