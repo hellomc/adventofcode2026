@@ -37,6 +37,14 @@ Output
 3--8--7
 ```
 
+Parse Input
+* Take each line of the input
+* Split by '-' to get original light and connections
+* Then split connections by ',' to get additional connections to light
+* Place in dictionary `[light_id] = [connection1, connection2, ...]`
+* Connections are bidirectional
+* 
+
 ### Answer
 
 ## Part 2
