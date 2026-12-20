@@ -59,5 +59,4 @@ Toy Example
 Same input, now using any number of button presses.
 Sum of every distinct number is 35332647
 
-### Answer
-
+### Answer 41317490
