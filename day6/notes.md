@@ -49,4 +49,25 @@ Parse Input
 
 ## Part 2
 
+Objective: Figure out the coordinates of the light ID 2026.
+
+Toy Example
+| ID | Coordinates |
+| -- | -- |
+| 1 | 11, 20 |
+| 2 | 10, 22 |
+| 3 | 12, 20 |
+| 7 | 12, 22 |
+
+Part 1
+| ID | Coordinates |
+| -- | -- |
+| 1 | 47, 30 |
+| 2 | 29, 59 |
+| 3 | 56, 35 |
+
+Place the lights 1, 2, and 3 at the specific coordinates. Determines light ID 7 is at coordinates 12, 22.
+
+How do I figure out the coordinates for light ID 2026?
+
 ### Answer
