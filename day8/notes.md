@@ -19,8 +19,12 @@ Algorithm
 5. Repeat steps 2-4 until length of string can contain password
    1. start + length >= len(string)
 
-### Answer
+### Answer Password: kpthpshfkpscgfkp
 
 ## Part 2
+
+Objective: Change in the Password start value, now add 100000000000000.
+
+Current algorithm may not work since it's a linear scan, may need to find the repeatable chunks...
 
 ### Answer

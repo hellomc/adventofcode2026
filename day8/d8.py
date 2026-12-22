@@ -41,6 +41,30 @@ class D8:
         
         return pwd
 
+    def get_pwd_ext(self, pwd_info: dict, ext_value: int) -> str:
+        pwd = ""
+        
+        steps = 1
+        idx_alpha = 0
+        seed = pwd_info['Seed']
+        idx_start = int(pwd_info['Password start']) + ext_value
+        n = int(pwd_info['Password length'])
+        idx_end = idx_start + n
+        # print(idx_end)
+
+        phrase = seed
+        while len(phrase) < idx_end:
+            add_letters = phrase[idx_alpha:idx_alpha+steps]
+            # print(add_letters)
+            phrase = phrase + add_letters[::-1]
+            # print(phrase)
+            steps += 1
+            idx_alpha += 1
+
+        pwd = phrase[idx_start-1:idx_end-1]
+        
+        return pwd
+
 
 if __name__ == "__main__":
     d8 = D8()
@@ -54,3 +78,7 @@ if __name__ == "__main__":
     p1pwd_info = d8.parse_input(p1file)
     p1pwd = d8.get_pwd(p1pwd_info)
     print(f"Part 1 Password: {p1pwd}")
+
+    ext_value = 100000000000000
+    p2pwd = d8.get_pwd_ext(p1pwd_info, ext_value)
+    print(f"Part 2 Password: {p2pwd}")
