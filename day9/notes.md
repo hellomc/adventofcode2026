@@ -85,6 +85,12 @@ J = 13 * (1 + 1000(2) + 1(2)) = 13 * 2003 = 26039
 50104 microseconds total to print
 
 
+Toy Large
+
+1853455 microseconds total to print
+
+Needed to adjust for remaining neighbor cells when cells were updated.
+
 ### Answer
 
 ## Part 2

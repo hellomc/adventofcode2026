@@ -16,16 +16,9 @@ class D9:
 
         return grid
 
-    def get_traces(self, in_grid: list[str]) -> list[str]:
-        m = len(in_grid)
-        n = len(in_grid[0])
-
-        new_grid = []
-        for x in range(m):
-            row = []
-            for y in range(n):
-                row.append('.')
-            new_grid.append(row)
+    def get_traces(self, in_grid: list[str]) -> list[list[str]]:
+        m, n = len(in_grid), len(in_grid[0])
+        grid = [list(row) for row in in_grid]
 
         directions = {
             'up': (-1, 0),
@@ -33,6 +26,7 @@ class D9:
             'down': (1, 0),
             'left': (0, -1)
         }
+        opposite = {'up': 'down', 'down': 'up', 'left': 'right', 'right': 'left'}
 
         traces = {
             '|': {'up', 'down'},
@@ -42,41 +36,36 @@ class D9:
             'L': {'up', 'right'},
             'J': {'up', 'left'}
         }
+        name_of = {frozenset(v): k for k, v in traces.items()}
 
-        for x in range(m):
-            for y in range(n):
-                if in_grid[x][y] != '.': 
-                    new_grid[x][y] = in_grid[x][y]
-                    continue
-                if in_grid[x][y] == ".":
-                    print(f"OG Cell: [{x}][{y}] {in_grid[x][y]}")
-                    movement = 0
-                    path = set()
-                    # up, right, down, left
-                    for key in directions:
-                        new_x = x + directions[key][0]
-                        new_y = y + directions[key][1]
-                        if 0 <= new_x < m and 0 <= new_y < n:
-                            print(f"{key}: {new_x} {new_y} {in_grid[new_x][new_y]}")
-                            if in_grid[new_x][new_y] != "#":
-                                movement += 1
-                                path.add(key)
-                if movement <= 2:
-                    print(path)
-                    print("Figure out trace")
-                    for key, value in traces.items():
-                        if value == path:
-                            trace = key
-                            print(trace)
-                            new_grid[x][y] = trace
-                else:
-                    new_grid[x][y] = '.'
+        # Settling a tile can force or rule out its neighbors, so rescan until nothing changes.
+        changed = True
+        while changed:
+            changed = False
+            for x in range(m):
+                for y in range(n):
+                    if grid[x][y] != '.':
+                        continue
+                    allowed, forced = set(), set()  # sides that may / must connect
+                    for key, (dx, dy) in directions.items():
+                        nx, ny = x + dx, y + dy
+                        if not (0 <= nx < m and 0 <= ny < n):
+                            continue
+                        nb = grid[nx][ny]
+                        if nb == '.':
+                            allowed.add(key)
+                        elif nb in traces and opposite[key] in traces[nb]:
+                            allowed.add(key)
+                            forced.add(key)
+                    chosen = forced if len(forced) == 2 else allowed
+                    if len(chosen) == 2:
+                        grid[x][y] = name_of[frozenset(chosen)]
+                        changed = True
 
-        for line in new_grid:
-            print(line)
+        grid = ["".join(row) for row in grid]
 
-        return new_grid 
-    
+        return grid
+
     def get_microsec(self, out_grid: list[str]) -> int:
         base_print = {
             '#': 0,
@@ -116,6 +105,7 @@ class D9:
 if __name__ == "__main__":
     d9 = D9()
 
+    # Toy File
     tfile_in = 'input/toy_in.txt'
     tfile_out = 'input/toy_out.txt'
 
@@ -123,7 +113,11 @@ if __name__ == "__main__":
     for line in toy_in_grid:
         print(line)
 
+    print("\n\n")
+
     toy_print_grid = d9.get_traces(toy_in_grid)
+    for line in toy_print_grid:
+        print(line)
 
     print("\n\n")
 
@@ -132,3 +126,26 @@ if __name__ == "__main__":
         print(line)
     toy_out_microsec = d9.get_microsec(toy_out_grid)
     print(f"{toy_out_microsec} microseconds total to print")
+
+    toy_out_microsec = d9.get_microsec(toy_print_grid)
+    print(f"{toy_out_microsec} microseconds total to print")
+
+    # Toy File Large
+    tfile_large_in = 'input/toy_large_in.txt'
+    tfile_large_out = 'input/toy_large_out.txt'
+    tlarge_grid = d9.parse_input(tfile_large_in)
+    tlarge_grid_out = d9.parse_input(tfile_large_out)
+    tlarge_print_grid = d9.get_traces(tlarge_grid)
+    print(f"Toy Large Example\n")
+    for row in tlarge_print_grid:
+        print(row)
+    assert(tlarge_print_grid) == tlarge_grid_out
+    tlarge_microsec = d9.get_microsec(tlarge_print_grid)
+    print(f"{tlarge_microsec} microseconds total to print")
+
+    # Part 1
+    p1_file = 'input/p1.txt'
+    p1_grid = d9.parse_input(p1_file)
+    p1_print_grid = d9.get_traces(p1_grid)
+    p1_microsec = d9.get_microsec(p1_print_grid)
+    print(f"{p1_microsec} microseconds total to print")
