@@ -17,15 +17,63 @@ class D9:
         return grid
 
     def get_traces(self, in_grid: list[str]) -> list[str]:
-        new_grid = []
-
         m = len(in_grid)
         n = len(in_grid[0])
 
+        new_grid = []
+        for x in range(m):
+            row = []
+            for y in range(n):
+                row.append('.')
+            new_grid.append(row)
+
+        directions = {
+            'up': (-1, 0),
+            'right': (0, 1),
+            'down': (1, 0),
+            'left': (0, -1)
+        }
+
+        traces = {
+            '|': {'up', 'down'},
+            '-': {'left', 'right'},
+            'F': {'down', 'right'},
+            '7': {'down', 'left'},
+            'L': {'up', 'right'},
+            'J': {'up', 'left'}
+        }
+
         for x in range(m):
             for y in range(n):
-                if in_grid[x][y] == '#': continue
-                if grid[x][y] == "."
+                if in_grid[x][y] != '.': 
+                    new_grid[x][y] = in_grid[x][y]
+                    continue
+                if in_grid[x][y] == ".":
+                    print(f"OG Cell: [{x}][{y}] {in_grid[x][y]}")
+                    movement = 0
+                    path = set()
+                    # up, right, down, left
+                    for key in directions:
+                        new_x = x + directions[key][0]
+                        new_y = y + directions[key][1]
+                        if 0 <= new_x < m and 0 <= new_y < n:
+                            print(f"{key}: {new_x} {new_y} {in_grid[new_x][new_y]}")
+                            if in_grid[new_x][new_y] != "#":
+                                movement += 1
+                                path.add(key)
+                if movement <= 2:
+                    print(path)
+                    print("Figure out trace")
+                    for key, value in traces.items():
+                        if value == path:
+                            trace = key
+                            print(trace)
+                            new_grid[x][y] = trace
+                else:
+                    new_grid[x][y] = '.'
+
+        for line in new_grid:
+            print(line)
 
         return new_grid 
     
@@ -74,6 +122,8 @@ if __name__ == "__main__":
     toy_in_grid = d9.parse_input(tfile_in)
     for line in toy_in_grid:
         print(line)
+
+    toy_print_grid = d9.get_traces(toy_in_grid)
 
     print("\n\n")
 
