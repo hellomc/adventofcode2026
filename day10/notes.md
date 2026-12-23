@@ -68,4 +68,13 @@ For all regions
 
 ## Part 2
 
+Objective: Now you can only use broadcast mode to send instructions to all robots. Every robot moves in a single direction. Find the number of minimum instructions for all robots to be in a shelter.
+
+Robots don't need to enter shelters at the same time
+
+Robots still follow instructions even if in a shelter
+
+If it can follow an instructions, it will leave the shelter and need to be instructed to return to it.
+
+
 ### Answer

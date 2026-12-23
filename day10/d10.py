@@ -59,6 +59,53 @@ class D10:
 
         return steps
 
+    def get_broadcast_path(self, grid):
+        m = len(grid)
+        n = len(grid[0])
+        starts = []
+        goals = set()
+
+        for x in range(m):
+            for y in range(n):
+                if grid[x][y] == '@':
+                    starts.append((x, y))
+                elif grid[x][y] == 'S':
+                    goals.add((x, y))
+
+        initial_state = tuple(sorted(starts))
+        queue = deque([(initial_state, "")])
+        visited = {initial_state}
+        # up, left, down, right
+        directions = [(-1, 0, 'U'), (0, -1, 'L'), (1, 0, 'D'), (0, 1, 'R')]
+
+        while queue:
+            positions, path = queue.popleft()
+
+            if len(set(positions)) == len(starts) and all(pos in goals for pos in positions):
+                return path
+
+            for dx, dy, step in directions:
+                next_positions = []
+                for x, y in positions:
+                    nx = x + dx
+                    ny = y + dy
+                    if (
+                        0 <= nx < m
+                        and 0 <= ny < n
+                        and grid[nx][ny] != '#'
+                    ):
+                        next_positions.append((nx, ny))
+                    else:
+                        next_positions.append((x, y))
+
+                state = tuple(sorted(next_positions))
+                if state not in visited:
+                    visited.add(state)
+                    queue.append((state, path + step))
+
+        return None
+
+
 
 if __name__ == "__main__":
     d10 = D10()
@@ -84,3 +131,21 @@ if __name__ == "__main__":
         steps = d10.get_shortest_path(p1_grid)
         p1_product *= steps
     print(f"{p1_product} product of minimum instructions for each region")
+
+    toy_broadcast_product = 1
+    for g in grids:
+        broadcast_path = d10.get_broadcast_path(g)
+        print(broadcast_path)
+        print(len(broadcast_path))
+        toy_broadcast_product *= len(broadcast_path)
+    assert(toy_broadcast_product) == (21 * 16 * 34)
+    print(f"{toy_broadcast_product} product of minimum broadcast instructions")
+
+    p2_product = 1
+    for p1_grid in p1_grids:
+        broadcast_path = d10.get_broadcast_path(p1_grid)
+        print(broadcast_path)
+        steps = len(broadcast_path)
+        print(steps)
+        p2_product *= steps
+    print(f"{p2_product} product of minimum broadcast instructions")
