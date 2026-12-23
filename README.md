@@ -10,4 +10,5 @@
 [Day 6](/day6/)\
 [Day 7](/day7/)\
 [Day 8](/day8/)\
-Day 9(brewing a solution ☕)
+[Day 9](/day9/)\
+Day 10 (brewing a solution ☕)
