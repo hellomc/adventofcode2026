@@ -91,8 +91,10 @@ Toy Large
 
 Needed to adjust for remaining neighbor cells when cells were updated.
 
-### Answer
+### Answer 7917554176 microseconds total to print
 
 ## Part 2
 
-### Answer
+Objective: Update all remaining damaged traces on mainboard to create a single connected circuit.
+
+### Answer 8650695882 microseconds total to print
