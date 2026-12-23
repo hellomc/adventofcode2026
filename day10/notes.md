@@ -76,5 +76,6 @@ Robots still follow instructions even if in a shelter
 
 If it can follow an instructions, it will leave the shelter and need to be instructed to return to it.
 
+Originally had BFS approach, it stalled on second map of p1.txt. Switched to A* search for faster searching with given distance to goal.
 
-### Answer
+### Answer 670680000

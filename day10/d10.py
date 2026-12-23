@@ -1,3 +1,4 @@
+import heapq
 from collections import deque
 
 class D10:
@@ -72,14 +73,30 @@ class D10:
                 elif grid[x][y] == 'S':
                     goals.add((x, y))
 
+        # h = farthest any robot is from its nearest shelter (multi-source BFS).
+        # Admissible and consistent: every instruction moves each robot at most 1 cell.
+        dist = {g: 0 for g in goals}
+        bfs = deque(goals)
+        while bfs:
+            x, y = bfs.popleft()
+            for dx, dy in ((-1, 0), (0, -1), (1, 0), (0, 1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < m and 0 <= ny < n and grid[nx][ny] != '#' and (nx, ny) not in dist:
+                    dist[(nx, ny)] = dist[(x, y)] + 1
+                    bfs.append((nx, ny))
+
+        def h(positions):
+            return max(dist.get(p, float('inf')) for p in positions)
+
         initial_state = tuple(sorted(starts))
-        queue = deque([(initial_state, "")])
+        # heap entries: (f, g, positions, path)
+        queue = [(h(initial_state), 0, initial_state, "")]
         visited = {initial_state}
         # up, left, down, right
         directions = [(-1, 0, 'U'), (0, -1, 'L'), (1, 0, 'D'), (0, 1, 'R')]
 
         while queue:
-            positions, path = queue.popleft()
+            _, g, positions, path = heapq.heappop(queue)
 
             if len(set(positions)) == len(starts) and all(pos in goals for pos in positions):
                 return path
@@ -99,9 +116,9 @@ class D10:
                         next_positions.append((x, y))
 
                 state = tuple(sorted(next_positions))
-                if state not in visited:
+                if state not in visited and h(state) != float('inf'):
                     visited.add(state)
-                    queue.append((state, path + step))
+                    heapq.heappush(queue, (g + 1 + h(state), g + 1, state, path + step))
 
         return None
 
