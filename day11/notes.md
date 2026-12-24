@@ -42,8 +42,17 @@ acc = acc + -359
 
 acc = 3545 location ID
 
-### Answer
+### Answer 5083369
 
 ## Part 2
+
+Objective: Logistics software takes in a location ID and returns the item number of the item stored there. Figure out every location ID which produces the item number of the hard copy, 2026.
+
+Toy Example Answers
+```
+412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447,
+448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477,
+478, 481, 486, 489, 490, 495, 496, 497, 498, 503, 504, 507
+```
 
 ### Answer
