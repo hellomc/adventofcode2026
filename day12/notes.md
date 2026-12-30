@@ -128,7 +128,3 @@ Last Mundane Expansion
 
 
 ### Answer 908905322234438
-
-## Part 2
-
-### Answer
